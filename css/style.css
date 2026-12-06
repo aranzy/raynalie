@@ -14,6 +14,7 @@
   --muted: #777;
   --glass: rgba(255, 255, 255, 0.8);
   --line: rgba(30, 30, 30, 0.08);
+  --whatsapp: #25D366;
 }
 
 body {
@@ -30,7 +31,6 @@ body {
   position: fixed;
   inset: -25px;
   z-index: -1;
-
   background:
     radial-gradient(
       ellipse at center,
@@ -40,10 +40,8 @@ body {
     ),
     url("../assets/images/background.jpg")
     center / cover no-repeat;
-
   filter: blur(3px);
   transform: scale(1.04);
-
 }
 
 /* MAIN PAGE */
@@ -95,8 +93,17 @@ body {
   color: #222;
   text-decoration: none;
   background: #ffffffbd;
-  font-size: 19px;
-  font-weight: bold;
+  transition: transform .2s ease;
+}
+
+.socials a:active {
+  transform: scale(.9);
+}
+
+.socials svg {
+  width: 19px;
+  height: 19px;
+  display: block;
 }
 
 /* BANNER */
@@ -171,6 +178,7 @@ body {
   border-radius: 15px;
   background: var(--glass);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .stat-card strong,
@@ -209,6 +217,7 @@ body {
   font-weight: 700;
   background: var(--glass);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 5px 18px #00000009;
   transition: transform .18s ease;
 }
@@ -225,10 +234,53 @@ body {
   border-radius: 50%;
   background: #20b96a;
   color: white;
-  font-size: 15px;
-  font-weight: 800;
   flex: 0 0 37px;
 }
+
+.link-icon svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+/* CONTACT ICON */
+
+.contact-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* WHATSAPP ICON */
+
+.whatsapp-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: white;
+  stroke: none;
+}
+
+/* CHANNEL MEGAPHONE ICON */
+
+.channel-icon {
+  background: var(--whatsapp);
+}
+
+.channel-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* LINK ARROW */
 
 .link-card b {
   margin-left: auto;
@@ -236,27 +288,176 @@ body {
   font-size: 18px;
 }
 
-/* MUSIC PLAYER */
+/* =================================
+   MUSIC PLAYER
+================================= */
 
-.music-button {
+.music-player {
   position: fixed;
   right: max(16px, calc((100vw - 520px) / 2));
   bottom: 20px;
+  z-index: 100;
+
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 15px;
-  border: 1px solid #0001;
-  border-radius: 30px;
-  color: #222;
-  background: #ffffffe6;
+  gap: 12px;
+
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50px;
+
+  background: rgba(20,20,20,0.82);
   backdrop-filter: blur(12px);
-  box-shadow: 0 8px 25px #0002;
-  font-weight: 700;
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* VINYL DISC */
+
+.vinyl-disc {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #777;
+  border-radius: 50%;
+
+  background:
+    repeating-radial-gradient(
+      circle,
+      #222 0px,
+      #222 2px,
+      #444 3px,
+      #222 4px
+    );
+}
+
+/* DISC ROTATION */
+
+.vinyl-disc.is-playing {
+  animation: vinylRotate 3s linear infinite;
+}
+
+@keyframes vinylRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* VINYL CENTER */
+
+.vinyl-center {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #d7d7d7;
+  color: #222;
+
+  font-size: 7px;
+  font-weight: bold;
+}
+
+/* SONG INFORMATION */
+
+.music-info {
+  min-width: 85px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.music-title {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.music-artist {
+  color: rgba(255,255,255,0.65);
+  font-size: 10px;
+}
+
+.music-status {
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* PLAY / PAUSE BUTTON */
+
+.music-button {
+  position: static;
+
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  color: white;
+  background: rgba(255,255,255,0.13);
+
+  box-shadow: none;
   cursor: pointer;
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.music-button:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.music-button:active {
+  transform: scale(.9);
+}
+
+.music-button svg {
+  width: 19px;
+  height: 19px;
+  fill: white;
+}
+
+.music-button svg[hidden] {
+  display: none;
 }
 
 /* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .music-player {
+    right: 14px;
+    bottom: 18px;
+    gap: 9px;
+    padding: 8px 11px;
+  }
+
+  .vinyl-disc {
+    width: 46px;
+    height: 46px;
+  }
+}
 
 @media (max-width: 380px) {
   .banner {
@@ -269,5 +470,9 @@ body {
 
   .stat-card {
     min-width: 116px;
+  }
+
+  .music-info {
+    min-width: 75px;
   }
 }
