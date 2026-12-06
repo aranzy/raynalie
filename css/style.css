@@ -30,15 +30,20 @@ body {
   position: fixed;
   inset: -25px;
   z-index: -1;
+
   background:
-    linear-gradient(
-      rgba(255,255,255,.78),
-      rgba(255,255,255,.86)
+    radial-gradient(
+      ellipse at center,
+      rgba(255,255,255,0.02) 35%,
+      rgba(255,255,255,0.18) 70%,
+      rgba(255,255,255,0.65) 100%
     ),
     url("../assets/images/background.jpg")
     center / cover no-repeat;
+
   filter: blur(3px);
   transform: scale(1.04);
+
 }
 
 /* MAIN PAGE */
