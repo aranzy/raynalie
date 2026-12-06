@@ -1,7 +1,9 @@
 
-// =================================
-// DATA WEBSITE - EDIT DI SINI
-// =================================
+/* =================================
+   RAYNA LIE - WEBSITE SCRIPT
+================================= */
+
+/* WEBSITE DATA */
 
 const WEBSITE_DATA = {
   owner: "Rayna lie",
@@ -20,15 +22,15 @@ const WEBSITE_DATA = {
     saluran: "https://whatsapp.com/channel/0029VbDA5xL2kNFl9dDEqm20"
   },
 
-  musicFile: "lagu.mp3",
+  musicFile: "assets/music/lagu.mp3",
   musicTitle: "All I Need",
   musicArtist: "Lloyd"
 };
 
 
-// =================================
-// MENAMPILKAN DATA WEBSITE
-// =================================
+/* =================================
+   DISPLAY WEBSITE DATA
+================================= */
 
 document.getElementById("ownerName").textContent =
   WEBSITE_DATA.owner;
@@ -43,9 +45,9 @@ document.getElementById("totalFitur").textContent =
   WEBSITE_DATA.totalFitur;
 
 
-// =================================
-// MENGATUR LINK
-// =================================
+/* =================================
+   SET WEBSITE LINKS
+================================= */
 
 const linkTargets = {
   telegramLink: WEBSITE_DATA.links.telegram,
@@ -66,162 +68,118 @@ Object.entries(linkTargets).forEach(([id, url]) => {
 });
 
 
-// =================================
-// ROTATING DISC MP3 PLAYER
-// =================================
+/* =================================
+   MUSIC PLAYER
+================================= */
 
 const audio = document.getElementById("backgroundMusic");
 const button = document.getElementById("musicButton");
 
-const disc = document.getElementById("vinylDisc");
+const vinylDisc = document.getElementById("vinylDisc");
 
 const playIcon = document.getElementById("playIcon");
 const pauseIcon = document.getElementById("pauseIcon");
 
-const statusText = document.getElementById("musicStatus");
+const musicStatus = document.getElementById("musicStatus");
 
 const titleText = document.querySelector(".music-title");
 const artistText = document.querySelector(".music-artist");
 
 
-// =================================
-// PENGATURAN MUSIK
-// =================================
+/* MUSIC INFORMATION */
 
-if (audio) {
-  audio.src = `assets/music/${WEBSITE_DATA.musicFile}`;
-}
+audio.src = WEBSITE_DATA.musicFile;
 
-if (titleText) {
-  titleText.textContent = WEBSITE_DATA.musicTitle;
-}
-
-if (artistText) {
-  artistText.textContent = WEBSITE_DATA.musicArtist;
-}
+titleText.textContent = WEBSITE_DATA.musicTitle;
+artistText.textContent = WEBSITE_DATA.musicArtist;
 
 
-// =================================
-// KONDISI MUSIK OFF
-// =================================
-
-function setMusicOff() {
-
-  if (disc) {
-    disc.classList.remove("is-playing");
-  }
-
-  if (playIcon) {
-    playIcon.hidden = false;
-  }
-
-  if (pauseIcon) {
-    pauseIcon.hidden = true;
-  }
-
-  if (statusText) {
-    statusText.textContent = "OFF";
-  }
-
-  if (button) {
-    button.setAttribute("aria-label", "Play music");
-  }
-
-}
-
-
-// =================================
-// KONDISI MUSIK ON
-// =================================
+/* =================================
+   MUSIC ON
+================================= */
 
 function setMusicOn() {
 
-  if (disc) {
-    disc.classList.add("is-playing");
-  }
+  playIcon.hidden = true;
+  pauseIcon.hidden = false;
 
-  if (playIcon) {
-    playIcon.hidden = true;
-  }
+  musicStatus.textContent = "NOW PLAYING";
 
-  if (pauseIcon) {
-    pauseIcon.hidden = false;
-  }
+  vinylDisc.classList.add("is-playing");
 
-  if (statusText) {
-    statusText.textContent = "NOW PLAYING";
-  }
-
-  if (button) {
-    button.setAttribute("aria-label", "Pause music");
-  }
-
+  button.setAttribute("aria-label", "Pause music");
 }
 
 
-// =================================
-// TOMBOL PLAY DAN PAUSE
-// =================================
+/* =================================
+   MUSIC OFF / PAUSE
+================================= */
 
-if (button && audio) {
+function setMusicOff() {
 
-  button.addEventListener("click", async () => {
+  playIcon.hidden = false;
+  pauseIcon.hidden = true;
 
-    if (audio.paused) {
+  musicStatus.textContent = "OFF";
 
-      try {
+  vinylDisc.classList.remove("is-playing");
 
-        await audio.play();
-        setMusicOn();
+  button.setAttribute("aria-label", "Play music");
+}
 
-      } catch (error) {
 
-        console.error("Musik gagal diputar:", error);
+/* =================================
+   PLAY / PAUSE BUTTON
+================================= */
 
-        setMusicOff();
+button.addEventListener("click", async () => {
 
-      }
+  if (audio.paused) {
 
-    } else {
+    try {
 
-      audio.pause();
+      await audio.play();
+
+      setMusicOn();
+
+    } catch (error) {
+
       setMusicOff();
+
+      console.error("Musik gagal diputar:", error);
 
     }
 
-  });
+  } else {
 
-}
+    audio.pause();
 
-
-// =================================
-// EVENT AUDIO
-// =================================
-
-// Ketika musik mulai diputar
-if (audio) {
-
-  audio.addEventListener("play", () => {
-    setMusicOn();
-  });
-
-
-  // Ketika musik dihentikan
-  audio.addEventListener("pause", () => {
     setMusicOff();
-  });
+
+  }
+
+});
 
 
-  // Ketika lagu selesai
-  audio.addEventListener("ended", () => {
-    setMusicOff();
-  });
+/* =================================
+   AUDIO EVENTS
+================================= */
 
-}
+audio.addEventListener("play", () => {
+  setMusicOn();
+});
+
+audio.addEventListener("pause", () => {
+  setMusicOff();
+});
+
+audio.addEventListener("ended", () => {
+  setMusicOff();
+});
 
 
-// =================================
-// KONDISI AWAL WEBSITE
-// =================================
+/* =================================
+   INITIAL STATE
+================================= */
 
 setMusicOff();
