@@ -31,6 +31,7 @@ body {
   position: fixed;
   inset: -25px;
   z-index: -1;
+
   background:
     radial-gradient(
       ellipse at center,
@@ -40,6 +41,7 @@ body {
     ),
     url("../assets/images/background.jpg")
     center / cover no-repeat;
+
   filter: blur(3px);
   transform: scale(1.04);
 }
@@ -111,11 +113,13 @@ body {
 .banner {
   height: 170px;
   border-radius: 22px;
+
   background:
     linear-gradient(135deg, #0002, #fff1),
     url("../assets/images/banner.jpg")
     center / cover no-repeat,
     linear-gradient(135deg, #d8d8d8, #f5f5f5);
+
   box-shadow: 0 12px 35px #00000014;
 }
 
@@ -226,6 +230,8 @@ body {
   transform: scale(.985);
 }
 
+/* LINK ICON BASE */
+
 .link-icon {
   width: 37px;
   height: 37px;
@@ -243,9 +249,9 @@ body {
   display: block;
 }
 
-/* CONTACT ICON */
+/* CONTACT OWNER ICON */
 
-.contact-icon svg {
+.user-icon svg {
   width: 22px;
   height: 22px;
   fill: none;
@@ -255,13 +261,20 @@ body {
   stroke-linejoin: round;
 }
 
-/* WHATSAPP ICON */
+/* WHATSAPP GROUP ICON */
+
+.whatsapp-icon {
+  background: var(--whatsapp);
+}
 
 .whatsapp-icon svg {
-  width: 23px;
-  height: 23px;
-  fill: white;
-  stroke: none;
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* CHANNEL MEGAPHONE ICON */
@@ -289,7 +302,7 @@ body {
 }
 
 /* =================================
-   MUSIC PLAYER
+   MUSIC PLAYER - ORIGINAL DARK STYLE
 ================================= */
 
 .music-player {
