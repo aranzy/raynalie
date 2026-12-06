@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="id">
 <head>
@@ -5,40 +6,250 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f4f4">
   <meta name="description" content="Rayna lie — WhatsApp Bot & Device Bot Developer">
+
   <title>Rayna lie — Portfolio</title>
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
   <div class="background"></div>
+
   <main class="page">
+
+    <!-- TOPBAR -->
     <header class="topbar">
-      <span class="online"><i></i> Online</span>
+
+      <span class="online">
+        <i></i> Online
+      </span>
+
       <nav class="socials">
-        <a id="telegramLink" aria-label="Telegram" target="_blank" rel="noopener">✈</a>
-        <a id="tiktokLink" aria-label="TikTok" target="_blank" rel="noopener">♪</a>
+
+        <!-- TELEGRAM -->
+        <a id="telegramLink"
+           aria-label="Telegram"
+           target="_blank"
+           rel="noopener">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M21.5 3.5L18.3 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.2 14l-4.7-1.5c-1-.3-1-1 .2-1.5L20.1 3.3c.9-.3 1.7.2 1.4.2Z"/>
+          </svg>
+
+        </a>
+
+        <!-- TIKTOK -->
+        <a id="tiktokLink"
+           aria-label="TikTok"
+           target="_blank"
+           rel="noopener">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M16.6 3c.3 2.1 1.5 3.3 3.4 3.4v3.2a8.3 8.3 0 0 1-3.4-.9v6.7c0 4.1-4.5 6.7-8.1 4.6-3.3-1.9-3.1-6.8.3-8.5 1-.5 2.1-.7 3.2-.5v3.4c-1.8-.6-3.4.4-3.4 2 0 1.7 1.9 2.7 3.3 1.7.8-.5 1-1.3 1-2.2V3h3.7Z"/>
+          </svg>
+
+        </a>
+
       </nav>
+
     </header>
+
+    <!-- PROFILE CARD -->
     <section class="profile-card">
+
       <div class="banner"></div>
-      <img class="avatar" src="assets/images/profile.jpg" alt="Foto profil Rayna">
+
+      <!-- PROFILE PHOTO -->
+      <img
+        class="avatar"
+        src="assets/images/profile.jpg"
+        alt="Foto profil Rayna"
+      >
+
+      <!-- PROFILE INFORMATION -->
       <div class="profile-info">
-        <h1><span id="ownerName">Rayna lie</span> <b class="verified">✓</b></h1>
-        <p id="ownerCaption">WhatsApp Bot &amp; Device Bot Developer</p>
+
+        <h1>
+          <span id="ownerName">Rayna lie</span>
+          <b class="verified">✓</b>
+        </h1>
+
+        <p id="ownerCaption">
+          WhatsApp Bot &amp; Device Bot Developer
+        </p>
+
       </div>
+
+      <!-- STATISTICS -->
       <div class="stats">
-        <div class="stat-card"><strong id="userAktif">—</strong><span>User Aktif</span></div>
-        <div class="stat-card"><strong id="totalFitur">1700+</strong><span>Total Fitur</span></div>
+
+        <div class="stat-card">
+          <strong id="userAktif">—</strong>
+          <span>User Aktif</span>
+        </div>
+
+        <div class="stat-card">
+          <strong id="totalFitur">1700+</strong>
+          <span>Total Fitur</span>
+        </div>
+
       </div>
+
+      <!-- LINK LIST -->
       <div class="link-list">
-        <a class="link-card" id="contactLink" target="_blank" rel="noopener"><span class="link-icon">W</span><span>Contact WA Owner</span><b>↗</b></a>
-        <a class="link-card" id="group1Link" target="_blank" rel="noopener"><span class="link-icon">W</span><span>Group Rayna 1</span><b>↗</b></a>
-        <a class="link-card" id="group2Link" target="_blank" rel="noopener"><span class="link-icon">W</span><span>Group Rayna 2</span><b>↗</b></a>
-        <a class="link-card" id="channelLink" target="_blank" rel="noopener"><span class="link-icon">W</span><span>Chanel WhatsApp</span><b>↗</b></a>
+
+        <!-- CONTACT OWNER -->
+        <a class="link-card"
+           id="contactLink"
+           target="_blank"
+           rel="noopener">
+
+          <span class="link-icon user-icon">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4.2 3.3-7 8-7s8 2.8 8 7"/>
+            </svg>
+
+          </span>
+
+          <span>Contact WA Owner</span>
+
+          <b>↗</b>
+
+        </a>
+
+        <!-- GROUP RAYNA 1 -->
+        <a class="link-card"
+           id="group1Link"
+           target="_blank"
+           rel="noopener">
+
+          <span class="link-icon whatsapp-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.8L.5 23.5l5.9-1.5A11.8 11.8 0 1 0 20.5 3.5Z"/>
+              <path d="M8.5 7.5c-.3-.7-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.3 3.7 5.7 4.9 2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.7-.4l-2.2-1.1c-.3-.1-.5-.2-.7.2-.2.4-.8 1.1-1 1.3-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.4 0-.6l-1-2.4Z"/>
+            </svg>
+
+          </span>
+
+          <span>Group Rayna 1</span>
+
+          <b>↗</b>
+
+        </a>
+
+        <!-- GROUP RAYNA 2 -->
+        <a class="link-card"
+           id="group2Link"
+           target="_blank"
+           rel="noopener">
+
+          <span class="link-icon whatsapp-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.8L.5 23.5l5.9-1.5A11.8 11.8 0 1 0 20.5 3.5Z"/>
+              <path d="M8.5 7.5c-.3-.7-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.3 3.7 5.7 4.9 2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.7-.4l-2.2-1.1c-.3-.1-.5-.2-.7.2-.2.4-.8 1.1-1 1.3-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.4-.6.1-.2.1-.4 0-.6l-1-2.4Z"/>
+            </svg>
+
+          </span>
+
+          <span>Group Rayna 2</span>
+
+          <b>↗</b>
+
+        </a>
+
+        <!-- WHATSAPP CHANNEL -->
+        <a class="link-card"
+           id="channelLink"
+           target="_blank"
+           rel="noopener">
+
+          <span class="link-icon channel-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M3 10v4h4l10 5V5L7 10H3Z"/>
+              <path d="M7 14l2 6h4l-3-6"/>
+              <path d="M19 9a5 5 0 0 1 0 6"/>
+              <path d="M21 6a9 9 0 0 1 0 12"/>
+            </svg>
+
+          </span>
+
+          <span>Chanel WhatsApp</span>
+
+          <b>↗</b>
+
+        </a>
+
       </div>
+
     </section>
+
   </main>
-  <button class="music-button" id="musicButton" type="button"><span id="musicIcon">♫</span><span id="musicLabel">Music</span><span id="musicState">◌</span></button>
-  <audio id="backgroundMusic" preload="none"></audio>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player">
+
+    <!-- ROTATING DISC -->
+    <div class="vinyl-disc" id="vinylDisc">
+
+      <div class="vinyl-center">
+        <span>LL</span>
+      </div>
+
+    </div>
+
+    <!-- SONG INFORMATION -->
+    <div class="music-info">
+
+      <div class="music-title">
+        All I Need
+      </div>
+
+      <div class="music-artist">
+        Lloyd
+      </div>
+
+      <div class="music-status" id="musicStatus">
+        OFF
+      </div>
+
+    </div>
+
+    <!-- PLAY / PAUSE -->
+    <button
+      class="music-button"
+      id="musicButton"
+      type="button"
+      aria-label="Play music"
+    >
+
+      <svg id="playIcon" viewBox="0 0 24 24">
+        <path d="M7 3.5L20 12 7 20.5Z"/>
+      </svg>
+
+      <svg id="pauseIcon" viewBox="0 0 24 24" hidden>
+        <path d="M7 4H10V20H7Z"/>
+        <path d="M14 4H17V20H14Z"/>
+      </svg>
+
+    </button>
+
+    <!-- MP3 FILE -->
+    <audio id="backgroundMusic" preload="none">
+      <source
+        src="assets/music/lagu.mp3"
+        type="audio/mpeg"
+      >
+    </audio>
+
+  </div>
+
   <script src="js/script.js"></script>
+
 </body>
 </html>
