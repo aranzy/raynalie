@@ -7,7 +7,7 @@ const WEBSITE_DATA = {
   owner: "Rayna lie",
   caption: "WhatsApp Bot & Device Bot Developer",
 
-  userAktif: "—",
+  userAktif: "24k+",
   totalFitur: "1700+",
 
   links: {
