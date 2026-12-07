@@ -191,33 +191,41 @@
 
   </main>
 
-  <!-- MUSIC PLAYER -->
-  <div class="music-player">
+    <!-- MUSIC PLAYER -->
+  <div class="music-player" id="musicPlayer">
 
-    <!-- ROTATING DISC -->
-    <div class="vinyl-disc" id="vinylDisc">
-
-      <div class="vinyl-center">
-        <span>LL</span>
-      </div>
-
+    <!-- ICON MUSIC OFF -->
+    <div class="music-off-icon" id="musicOffIcon">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
     </div>
 
-    <!-- SONG INFORMATION -->
+    <!-- EQUALIZER MUSIC ON -->
+    <div class="music-equalizer" id="musicEqualizer">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- MUSIC INFORMATION -->
     <div class="music-info">
+      <span class="music-off-label" id="musicOffLabel">
+        Musik
+      </span>
 
-      <div class="music-title">
-        All I Need
+      <div class="music-on-info" id="musicOnInfo">
+        <span class="music-on-title" id="musicOnTitle">
+          All I Need
+        </span>
+
+        <span class="music-on-artist" id="musicOnArtist">
+          Lloyd
+        </span>
       </div>
-
-      <div class="music-artist">
-        Lloyd
-      </div>
-
-      <div class="music-status" id="musicStatus">
-        OFF
-      </div>
-
     </div>
 
     <!-- PLAY / PAUSE -->
@@ -227,28 +235,24 @@
       type="button"
       aria-label="Play music"
     >
-
       <svg id="playIcon" viewBox="0 0 24 24">
-        <path d="M7 3.5L20 12 7 20.5Z"/>
+        <path d="M7 4L20 12L7 20V4Z"/>
       </svg>
 
       <svg id="pauseIcon" viewBox="0 0 24 24" hidden>
-        <path d="M7 4H10V20H7Z"/>
-        <path d="M14 4H17V20H14Z"/>
+        <path d="M6 4H10V20H6Z"/>
+        <path d="M14 4H18V20H14Z"/>
       </svg>
-
     </button>
 
-    <!-- MP3 FILE -->
+    <!-- AUDIO -->
     <audio id="backgroundMusic" preload="none">
-      <source
-        src="assets/music/lagu.mp3"
-        type="audio/mpeg"
-      >
+      <source src="assets/music/lagu.mp3" type="audio/mpeg">
     </audio>
 
   </div>
 
+  <!-- JAVASCRIPT -->
   <script src="js/script.js"></script>
 
 </body>
